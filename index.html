@@ -170,6 +170,20 @@
   footer h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#fff;font-weight:500;margin-bottom:20px}
   footer ul{list-style:none;display:grid;gap:12px;font-size:15px}
   footer a:hover{color:var(--gold)}
+  .fwl{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center;padding-bottom:64px;margin-bottom:64px;border-bottom:1px solid #2a2a2d}
+  .fwl h3{font-family:var(--display);font-weight:300;font-size:clamp(28px,3vw,40px);color:#fff;letter-spacing:-.02em}
+  .fwl p{margin-top:10px}
+  .fwl form{display:flex;gap:12px}
+  .fwl input{flex:1;min-width:0;font:inherit;font-size:15px;color:#fff;background:#1a1a1c;border:1px solid #2a2a2d;border-radius:12px;padding:16px 18px;transition:border-color .3s,box-shadow .3s}
+  .fwl input::placeholder{color:#7a7a7e}
+  .fwl input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,145,58,.18)}
+  .fwl .btn{background:var(--gold);color:var(--ink);white-space:nowrap}
+  .fwl .btn .arr{color:var(--ink)}
+  .fwl .btn:hover{background:#fff}
+  .fwl-msg{font-size:14px;margin-top:14px}
+  .fwl-msg.ok{color:var(--gold)}.fwl-msg.bad{color:#e57368}
+  @media (max-width:900px){.fwl{grid-template-columns:1fr;gap:24px}}
+  @media (max-width:640px){.fwl form{flex-direction:column}.fwl .btn{justify-content:space-between}}
   .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:72px;padding-top:28px;border-top:1px solid #2a2a2d;font-size:13px;color:#8c8c90}
   footer .social{margin-top:28px}
   footer .social a{color:#fff}
@@ -484,6 +498,21 @@
 
 <footer>
   <div class="wrap">
+    <div class="fwl">
+      <div>
+        <h3>Join the waitlist</h3>
+        <p>Reserve your position for production milestones and priority delivery.</p>
+      </div>
+      <div>
+      <form id="fwlForm" novalidate>
+        <input name="name" placeholder="Full name" aria-label="Full name" autocomplete="name" required>
+        <input name="email" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn">Join <span class="arr">→</span></button>
+      </form>
+      <p class="fwl-msg" id="fwlMsg" role="status" aria-live="polite" hidden></p>
+      </div>
+    </div>
     <div class="foot">
       <div>
         <a href="#top" class="logo"><img src="assets/logo.webp" alt="" width="48" height="48"><span class="wm"><b>SEDAI</b><span>AERO SYSTEMS</span></span></a>
@@ -549,6 +578,21 @@
       if(r.ok&&j.success!==false){document.getElementById('formCard').classList.add('sent');form.reset()}else throw 0}
     catch(_){err.hidden=false}
     finally{sendBtn.disabled=false;sendBtn.innerHTML=sendLabel}});
+  // footer waitlist
+  const fwl=document.getElementById('fwlForm'),fwlMsg=document.getElementById('fwlMsg'),fwlBtn=fwl.querySelector('button'),fwlLabel=fwlBtn.innerHTML;
+  fwl.addEventListener('submit',async e=>{e.preventDefault();
+    if(!fwl.checkValidity()){fwl.reportValidity();return}
+    fwlMsg.hidden=true;fwlBtn.disabled=true;fwlBtn.textContent='Joining…';
+    const fd=new FormData(fwl);
+    fd.set('subject','New Sedai Aero Footer Waitlist Signup');fd.set('from_name','Sedai Aero Website');fd.set('form_type','waitlist');
+    fd.set('access_key','312925eb-f5a6-44aa-ae3f-ae2159469ac8');
+    let ok=false;
+    try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:fd,headers:{Accept:'application/json'}});
+      const j=await r.json().catch(()=>({}));ok=r.ok&&j.success!==false}catch(_){}
+    fwlMsg.className='fwl-msg '+(ok?'ok':'bad');
+    fwlMsg.textContent=ok?"You're on the list. We'll be in touch with updates.":'Something went wrong. Please try again.';
+    fwlMsg.hidden=false;if(ok)fwl.reset();
+    fwlBtn.disabled=false;fwlBtn.innerHTML=fwlLabel});
 </script>
 </body>
 </html>
