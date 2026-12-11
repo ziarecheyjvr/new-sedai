@@ -84,6 +84,19 @@
   h1{font-size:clamp(44px,7.4vw,96px)}
   h2{font-size:clamp(40px,6vw,84px)}
   .hero-copy p{font-size:clamp(16px,1.6vw,20px);opacity:.88;margin:22px auto 34px;max-width:640px}
+  /* Hero layout: headline bottom-left, text + button bottom-right, video clear above */
+  .hero-card{text-align:left}
+  .hero-card::after{background:linear-gradient(0deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.4) 30%,rgba(0,0,0,0) 58%)}
+  .hero-copy{max-width:none;width:100%;padding:0 48px 44px;display:grid;grid-template-columns:1.3fr 1fr;gap:12px 48px;align-items:end}
+  .hero-copy .eyebrow{grid-column:1/-1;margin:0;color:#fff}
+  .hero-copy h1{font-size:clamp(36px,4.4vw,62px);grid-row:2}
+  .hero-copy p{grid-column:2;grid-row:2;font-size:15px;margin:0 0 4px;max-width:none}
+  .hero-copy .btn{grid-column:2;justify-self:start}
+  @media (max-width:900px){
+    .hero-card::after{background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.45) 40%,rgba(0,0,0,.85) 100%)}
+    .hero-copy{grid-template-columns:1fr;padding:0 32px 40px}
+    .hero-copy p,.hero-copy .btn{grid-column:1;grid-row:auto}
+  }
 
   /* ---------- Sections ---------- */
   section{padding:120px 0}
