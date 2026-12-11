@@ -68,7 +68,7 @@
 
   /* ---------- Hero ---------- */
   .hero{padding:12px 0 0}
-  .hero-card{position:relative;border-radius:var(--radius-xl);overflow:hidden;background:#000;min-height:calc(100vh - 180px);min-height:max(560px,calc(100svh - 180px));display:flex;align-items:flex-end;justify-content:center;text-align:center;color:#fff}
+  .hero-card{position:relative;overflow:hidden;background:#000;width:100%;aspect-ratio:16/9;min-height:520px;max-height:calc(100svh - 110px);display:flex;align-items:flex-end;justify-content:center;text-align:center;color:#fff}
   .hero-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .vid-toggle{position:absolute;z-index:3;right:24px;bottom:24px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.35);backdrop-filter:blur(6px);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s}
   .vid-toggle:hover{background:var(--gold);border-color:var(--gold)}
@@ -167,6 +167,34 @@
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
+  /* ---------- Motion ---------- */
+  @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes heroZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+  @keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+  .hero-card video{animation:heroZoom 2.4s cubic-bezier(.2,.7,.2,1) both}
+  .hero-copy>*{opacity:0;animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero-copy .eyebrow{animation-delay:.35s}
+  .hero-copy h1{animation-delay:.5s}
+  .hero-copy p{animation-delay:.7s}
+  .hero-copy .btn{animation-delay:.9s}
+  .hero-copy .btn .arr{display:inline-block;animation:cue 1.8s ease-in-out 2s infinite}
+  .vid-toggle{opacity:0;animation:fadeIn .8s 1.2s forwards}
+  header .nav,header .utility{animation:fadeIn .8s .1s both}
+  .product-img img,.split-media img{transform:scale(1.15);clip-path:inset(0 0 100% 0);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1),transform 1.8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in .product-img img,.product-img.reveal.in img,.split-media.reveal.in img{clip-path:inset(0);transform:scale(1.04)}
+  .stagger>*{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .stagger.in>*{opacity:1;transform:none}
+  .stagger.in>*:nth-child(2){transition-delay:.12s}.stagger.in>*:nth-child(3){transition-delay:.24s}
+  .stagger.in>*:nth-child(4){transition-delay:.36s}.stagger.in>*:nth-child(5){transition-delay:.48s}
+  .pillar:hover{transform:translateY(-6px)}
+  .stat strong{display:inline-block}
+  @media (prefers-reduced-motion:reduce){
+    .hero-card video,.hero-copy>*,.hero-copy .btn .arr,.vid-toggle,header .nav,header .utility{animation:none;opacity:1}
+    .product-img img,.split-media img{clip-path:none;transform:none;transition:none}
+    .stagger>*{opacity:1;transform:none;transition:none}
+  }
+
   /* ---------- Responsive ---------- */
   @media (max-width:1080px){
     .pillars{grid-template-columns:repeat(2,1fr)}
@@ -193,8 +221,11 @@
     section{padding:80px 0}
     .utility{justify-content:space-between}
     .social{gap:12px}
-    .hero-copy{padding-bottom:48px}
-    .vid-toggle{top:16px;right:16px;bottom:auto}
+    .hero-card{display:block;aspect-ratio:auto;min-height:0;max-height:none}
+    .hero-card video{position:relative;display:block;aspect-ratio:16/9;height:auto}
+    .hero-card::after{bottom:auto;aspect-ratio:16/9;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.6) 100%)}
+    .hero-copy{padding:36px 20px 48px;margin:0 auto}
+    .vid-toggle{top:12px;right:12px;bottom:auto;width:38px;height:38px}
     .pillars,.foot{grid-template-columns:1fr}
     .compare{margin:0 16px;padding:80px 0}
     .menu-open .links{padding:12px 16px 24px}
@@ -233,7 +264,6 @@
 <main>
   <!-- HERO -->
   <div class="hero">
-    <div class="wrap">
       <div class="hero-card">
         <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg" aria-label="Sedai Aero HPEV flying between city skyscrapers at sunset"><source src="assets/hero.mp4" type="video/mp4"></video>
         <button class="vid-toggle" type="button" aria-label="Pause background video"><svg class="pause" viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg><svg class="play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></button>
@@ -244,7 +274,6 @@
           <a href="#aircraft" class="btn light">Discover the HPEV <span class="arr">↓</span></a>
         </div>
       </div>
-    </div>
   </div>
 
   <!-- INTRO -->
@@ -253,7 +282,7 @@
       <div class="eyebrow">Mission philosophy</div>
       <h2>That future is now.</h2>
       <p class="lede">For decades, flying cars were a dream reserved for the future. Sedai Aero was founded on a bold belief: flight should be accessible, exhilarating and safe — without barriers. We engineered Sedai Aero to remove complexity, cost and limitations while delivering unmatched luxury.</p>
-      <div class="pillars">
+      <div class="pillars reveal stagger">
         <div class="pillar"><div class="num">01</div><h3>Innovation</h3><p>A proprietary power-delivery system fused with a cutting-edge fuselage and advanced aerospace technology.</p></div>
         <div class="pillar"><div class="num">02</div><h3>Safety</h3><p>Six-times redundant safety architecture, engineered for absolute safety and autonomy.</p></div>
         <div class="pillar"><div class="num">03</div><h3>Performance</h3><p>A 462 HP V-Twin hybrid paired with an advanced e-motor for extreme power density.</p></div>
@@ -273,7 +302,7 @@
       <div class="product-img reveal">
         <img src="assets/what.jpg" alt="Sedai Aero HPEV aircraft" loading="lazy">
       </div>
-      <div class="stats reveal">
+      <div class="stats reveal stagger">
         <div class="stat"><small>Power output</small><strong>462</strong><span>HP V-Twin hybrid</span></div>
         <div class="stat"><small>Safety redundancy</small><strong>6×</strong><span>Multi-tier layers</span></div>
         <div class="stat"><small>Flight range</small><strong>50+</strong><span>miles</span></div>
@@ -310,7 +339,7 @@
         <div class="eyebrow">Market revolution</div>
         <h2>Why Sedai Aero wins</h2>
       </div>
-      <div class="table reveal">
+      <div class="table reveal stagger">
         <div class="row head"><div>Metric</div><div>Traditional eVTOLs</div><div class="s">Sedai Aero</div></div>
         <div class="row"><div class="m">Safety</div><div class="t">Lack redundancy, overly complex</div><div class="s">Six-times redundant safety</div></div>
         <div class="row"><div class="m">Flight time</div><div class="t">Usually under 20 minutes</div><div class="s">50+ mile flight range</div></div>
@@ -389,6 +418,19 @@
   vt.addEventListener('click',()=>{if(vid.paused){vid.play().catch(()=>{});setV(false)}else{vid.pause();setV(true)}});
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){vid.removeAttribute('autoplay');vid.pause();setV(true)}
   vid.play().catch(()=>setV(true));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // count-up stats
+  const sio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;sio.unobserve(e.target);
+    e.target.querySelectorAll('.stat strong').forEach(el=>{const m=el.textContent.match(/^(\d+)(.*)$/);if(!m||reduce)return;
+      const end=+m[1],suf=m[2],t0=performance.now(),d=1600;
+      const step=t=>{const k=Math.min((t-t0)/d,1),v=Math.round(end*(1-Math.pow(1-k,3)));el.textContent=v+suf;if(k<1)requestAnimationFrame(step)};
+      el.textContent='0'+suf;requestAnimationFrame(step)})}),{threshold:.4});
+  document.querySelectorAll('.stats').forEach(el=>sio.observe(el));
+  // subtle parallax on media
+  if(!reduce){const par=[...document.querySelectorAll('.product-img,.split-media')];let tick=false;
+    const upd=()=>{tick=false;const vh=innerHeight;par.forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;
+      const img=el.querySelector('img');if(!el.classList.contains('in'))return;const p=(r.top+r.height/2-vh/2)/vh;img.style.translate=`0 ${(p*-30).toFixed(1)}px`})};
+    addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});}
 </script>
 </body>
 </html>
