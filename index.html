@@ -26,6 +26,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
+  section[id]{scroll-margin-top:110px}
   body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   img{max-width:100%;display:block}
   a{color:inherit;text-decoration:none}
@@ -179,6 +180,36 @@
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
+
+  /* ---------- Inquiry form ---------- */
+  .inquiry{padding:40px 0 120px}
+  .inq{display:grid;grid-template-columns:1fr 1.25fr;gap:72px;align-items:start}
+  .inq-intro h2{font-size:clamp(36px,4.4vw,60px)}
+  .inq-intro p{color:var(--muted);margin-top:22px;max-width:420px}
+  .inq-list{margin-top:36px;padding-top:28px;border-top:1px solid var(--line);display:grid;gap:14px;font-size:15px}
+  .inq-list span{display:flex;gap:12px;align-items:baseline}
+  .inq-list b{color:var(--gold);font-weight:500;font-size:12px;letter-spacing:.12em}
+  .form-card{background:var(--surface);border-radius:var(--radius-lg);padding:48px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .field{display:flex;flex-direction:column;gap:8px}
+  .field.full{grid-column:1/-1}
+  .field label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  .field label i{font-style:normal;text-transform:none;letter-spacing:0;opacity:.7}
+  .field input,.field select,.field textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid transparent;border-radius:12px;padding:15px 16px;transition:border-color .3s,background .3s,box-shadow .3s;width:100%}
+  .field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230b0b0c' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+  .field textarea{min-height:140px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px rgba(200,145,58,.15)}
+  .field input:user-invalid,.field select:user-invalid,.field textarea:user-invalid{border-color:#c0392b}
+  .form-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:30px;flex-wrap:wrap}
+  .form-foot small{color:var(--muted);font-size:13px;max-width:300px}
+  .form-done{display:none;text-align:center;padding:40px 0}
+  .form-done h3{font-family:var(--display);font-weight:300;font-size:34px;margin:10px 0 12px}
+  .form-done p{color:var(--muted)}
+  .sent .form-done{display:block;animation:rise 1s cubic-bezier(.16,1,.3,1) both}
+  .sent form{display:none}
+  @media (max-width:900px){.inq{grid-template-columns:1fr;gap:40px}}
+  @media (max-width:640px){.form-card{padding:28px 20px}.form-grid{grid-template-columns:1fr}.inquiry{padding:24px 0 80px}}
+
   /* ---------- Motion ---------- */
   @keyframes rise{from{opacity:0;transform:translate3d(0,20px,0)}to{opacity:1;transform:none}}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -249,7 +280,7 @@
 <header id="top">
   <div class="wrap">
     <div class="utility">
-      <a href="#waitlist" class="pill">Commercial inquiries</a>
+      <a href="#inquiry" data-topic="commercial" class="pill">Commercial inquiries</a>
       <div class="social" aria-label="Social links">
         <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-9.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a>
         <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l7.9-9.1L1 2h7l4.8 6.4L18.2 2zm-1.2 18h1.9L7.1 4H5.1l11.9 16z"/></svg></a>
@@ -265,7 +296,7 @@
         <li><a href="#vertiports">Vertiports</a></li>
         <li><a href="#cropduster">CropDuster</a></li>
       </ul>
-      <a href="#waitlist" class="btn">Join the waitlist <span class="arr">→</span></a>
+      <a href="#inquiry" data-topic="waitlist" class="btn">Join the waitlist <span class="arr">→</span></a>
       <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </nav>
   </div>
@@ -325,8 +356,8 @@
         <div class="stat"><small>Payload</small><strong>250</strong><span>lb capacity</span></div>
       </div>
       <div class="actions reveal">
-        <a href="#waitlist" class="btn">Request technical specs <span class="arr">→</span></a>
-        <a href="#waitlist" class="btn ghost">Capabilities pack <span class="arr">→</span></a>
+        <a href="#inquiry" data-topic="specs" class="btn">Request technical specs <span class="arr">→</span></a>
+        <a href="#inquiry" data-topic="specs" class="btn ghost">Capabilities pack <span class="arr">→</span></a>
       </div>
     </div>
   </section>
@@ -343,7 +374,7 @@
           <div><strong>2M</strong><span>Potential coastal owners in California &amp; Florida</span></div>
           <div><strong>Zero</strong><span>New builds — uses existing harbor infrastructure</span></div>
         </div>
-        <a href="#waitlist" class="btn">Vertiport partnerships <span class="arr">→</span></a>
+        <a href="#inquiry" data-topic="vertiport" class="btn">Vertiport partnerships <span class="arr">→</span></a>
       </div>
     </div>
   </section>
@@ -376,7 +407,7 @@
         <p>An industrial agriculture and surveying drone platform built for performance, heavy payload capacity and automated flight precision — high-capacity aerial spraying and mapping at scale.</p>
         <div class="tags"><span>Industrial scale</span><span>Surveying platform</span><span>Heavy payload</span><span>Automated flight</span></div>
         <div style="display:flex;gap:16px;flex-wrap:wrap">
-          <a href="#waitlist" class="btn">Get industrial quote <span class="arr">→</span></a>
+          <a href="#inquiry" data-topic="cropduster" class="btn">Get industrial quote <span class="arr">→</span></a>
           <a href="https://sedaicropduster.com" class="btn ghost" target="_blank" rel="noopener">Visit site <span class="arr">↗</span></a>
         </div>
       </div>
@@ -391,8 +422,54 @@
         <h2>The future of personal mobility</h2>
         <p>Sedai Aero isn't just building aircraft. We're building a scalable coastal flight network<br>and a movement toward accessible aviation.</p>
         <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
-          <a href="#" class="btn light">Send an inquiry <span class="arr">→</span></a>
-          <a href="#" class="btn light">Join the waitlist <span class="arr">→</span></a>
+          <a href="#inquiry" data-topic="commercial" class="btn light">Send an inquiry <span class="arr">→</span></a>
+          <a href="#inquiry" data-topic="waitlist" class="btn light">Join the waitlist <span class="arr">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INQUIRY FORM -->
+  <section class="inquiry" id="inquiry">
+    <div class="wrap inq">
+      <div class="inq-intro reveal">
+        <div class="eyebrow">Get in touch</div>
+        <h2>Send an inquiry</h2>
+        <p>Join the waitlist, request technical specs, or talk to us about vertiport partnerships and CropDuster.</p>
+        <div class="inq-list">
+          <span><b>01</b>Join the waitlist</span>
+          <span><b>02</b>Commercial inquiries</span>
+          <span><b>03</b>Vertiport partnerships</span>
+          <span><b>04</b>CropDuster industrial quotes</span>
+        </div>
+      </div>
+      <div class="form-card reveal" id="formCard">
+        <form id="inqForm" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="f-first">First name</label><input id="f-first" name="first_name" autocomplete="given-name" required></div>
+            <div class="field"><label for="f-last">Last name</label><input id="f-last" name="last_name" autocomplete="family-name" required></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="f-phone">Phone <i>(optional)</i></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="field full"><label for="f-topic">I'm interested in</label>
+              <select id="f-topic" name="topic" required>
+                <option value="" disabled selected>Select an option</option>
+                <option value="waitlist">Joining the waitlist</option>
+                <option value="commercial">Commercial inquiry</option>
+                <option value="specs">Technical specs / capabilities pack</option>
+                <option value="vertiport">Vertiport partnership</option>
+                <option value="cropduster">CropDuster industrial quote</option>
+              </select></div>
+            <div class="field full"><label for="f-msg">Message <i>(optional)</i></label><textarea id="f-msg" name="message"></textarea></div>
+          </div>
+          <div class="form-foot">
+            <small>We'll only use your details to respond to this inquiry.</small>
+            <button type="submit" class="btn">Send inquiry <span class="arr">→</span></button>
+          </div>
+        </form>
+        <div class="form-done" role="status" aria-live="polite">
+          <div class="eyebrow">Inquiry received</div>
+          <h3>Thank you</h3>
+          <p>The Sedai Aero team will be in touch soon.</p>
         </div>
       </div>
     </div>
@@ -413,9 +490,9 @@
           <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 110-4.2 2.1 2.1 0 010 4.2zM7.1 20.5H3.5V9h3.6v11.5z"/></svg></a>
         </div>
       </div>
-      <div><h4>Aircraft</h4><ul><li><a href="#aircraft">Sedai HPEV</a></li><li><a href="#aircraft">Request technical specs</a></li><li><a href="#waitlist">Join the waitlist</a></li></ul></div>
+      <div><h4>Aircraft</h4><ul><li><a href="#aircraft">Sedai HPEV</a></li><li><a href="#inquiry" data-topic="specs">Request technical specs</a></li><li><a href="#inquiry" data-topic="waitlist">Join the waitlist</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#mission">Who we are</a></li><li><a href="#vertiports">Vertiport partnerships</a></li><li><a href="#cropduster">CropDuster</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="#waitlist">Commercial inquiries</a></li><li><a href="#">Portal</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#inquiry" data-topic="commercial">Commercial inquiries</a></li><li><a href="#">Portal</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 Sedai Aero Systems. All rights reserved. · Innovated, designed, manufactured &amp; launched from the USA</span><span><a href="#">Privacy Policy</a> · <a href="#">Terms of Operation</a></span></div>
   </div>
@@ -447,6 +524,12 @@
     const loop=()=>{const vh=innerHeight;par.forEach(o=>{const r=o.el.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;
       const target=(r.top+r.height/2-vh/2)/vh*-24;o.y+=(target-o.y)*.08;o.img.style.translate=`0 ${o.y.toFixed(2)}px`});requestAnimationFrame(loop)};
     requestAnimationFrame(loop);}
+  // inquiry form
+  const form=document.getElementById('inqForm'),topic=document.getElementById('f-topic');
+  document.querySelectorAll('[data-topic]').forEach(a=>a.addEventListener('click',()=>{topic.value=a.dataset.topic}));
+  form.addEventListener('submit',e=>{e.preventDefault();
+    if(!form.checkValidity()){form.reportValidity();return}
+    document.getElementById('formCard').classList.add('sent')});
 </script>
 </body>
 </html>
