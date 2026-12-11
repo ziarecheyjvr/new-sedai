@@ -88,14 +88,12 @@
   .hero-card{text-align:left}
   .hero-card::after{background:linear-gradient(0deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.4) 30%,rgba(0,0,0,0) 58%)}
   .hero-copy{max-width:none;width:100%;padding:0 48px 44px;display:grid;grid-template-columns:1.3fr 1fr;gap:12px 48px;align-items:end}
-  .hero-copy .eyebrow{grid-column:1/-1;margin:0;color:#fff}
-  .hero-copy h1{font-size:clamp(36px,4.4vw,62px);grid-row:2}
-  .hero-copy p{grid-column:2;grid-row:2;font-size:15px;margin:0 0 4px;max-width:none}
-  .hero-copy .btn{grid-column:2;justify-self:start}
+  .hero-copy .eyebrow{margin:0 0 14px}
+  .hero-copy h1{font-size:clamp(36px,4.4vw,62px)}
+  .hero-copy p{font-size:15px;margin:0 0 22px;max-width:none}
   @media (max-width:900px){
     .hero-card::after{background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.45) 40%,rgba(0,0,0,.85) 100%)}
-    .hero-copy{grid-template-columns:1fr;padding:0 32px 40px}
-    .hero-copy p,.hero-copy .btn{grid-column:1;grid-row:auto}
+    .hero-copy{grid-template-columns:1fr;gap:20px;padding:0 32px 40px}
   }
 
   /* ---------- Sections ---------- */
@@ -186,7 +184,7 @@
   @keyframes heroZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
   @keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
   .hero-card video{animation:heroZoom 2.4s cubic-bezier(.2,.7,.2,1) both}
-  .hero-copy>*{opacity:0;animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero-copy>*>*{opacity:0;animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
   .hero-copy .eyebrow{animation-delay:.35s}
   .hero-copy h1{animation-delay:.5s}
   .hero-copy p{animation-delay:.7s}
@@ -203,7 +201,7 @@
   .pillar:hover{transform:translateY(-6px)}
   .stat strong{display:inline-block}
   @media (prefers-reduced-motion:reduce){
-    .hero-card video,.hero-copy>*,.hero-copy .btn .arr,.vid-toggle,header .nav,header .utility{animation:none;opacity:1}
+    .hero-card video,.hero-copy>*>*,.hero-copy .btn .arr,.vid-toggle,header .nav,header .utility{animation:none;opacity:1}
     .product-img img,.split-media img{clip-path:none;transform:none;transition:none}
     .stagger>*{opacity:1;transform:none;transition:none}
   }
@@ -280,10 +278,14 @@
         <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg" aria-label="Sedai Aero HPEV flying between city skyscrapers at sunset"><source src="assets/hero.mp4" type="video/mp4"></video>
         <button class="vid-toggle" type="button" aria-label="Pause background video"><svg class="pause" viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg><svg class="play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></button>
         <div class="hero-copy">
-          <div class="eyebrow">Sedai Aero — Aircraft for all people</div>
-          <h1>The world is ready for flying cars</h1>
+          <div class="hero-hl">
+            <div class="eyebrow">Sedai Aero — Aircraft for all people</div>
+            <h1>The world is ready for flying cars</h1>
+          </div>
+          <div class="hero-side">
           <p>Reimagining personal flight through luxury hybrid electric eVTOL technology, six-times redundant safety systems, and accessible harbor infrastructure.</p>
           <a href="#aircraft" class="btn light">Discover the HPEV <span class="arr">↓</span></a>
+          </div>
         </div>
       </div>
     </div>
