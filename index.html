@@ -202,6 +202,9 @@
   .field input:user-invalid,.field select:user-invalid,.field textarea:user-invalid{border-color:#c0392b}
   .form-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:30px;flex-wrap:wrap}
   .form-foot small{color:var(--muted);font-size:13px;max-width:300px}
+  .hp{display:none}
+  .form-err{color:#c0392b;font-size:14px;margin-top:20px}
+  .btn:disabled{opacity:.6;cursor:wait}
   .form-done{display:none;text-align:center;padding:40px 0}
   .form-done h3{font-family:var(--display);font-weight:300;font-size:34px;margin:10px 0 12px}
   .form-done p{color:var(--muted)}
@@ -461,6 +464,8 @@
               </select></div>
             <div class="field full"><label for="f-msg">Message <i>(optional)</i></label><textarea id="f-msg" name="message"></textarea></div>
           </div>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="form-err" id="formErr" role="alert" hidden>Something went wrong. Please try again.</p>
           <div class="form-foot">
             <small>We'll only use your details to respond to this inquiry.</small>
             <button type="submit" class="btn">Send inquiry <span class="arr">→</span></button>
@@ -527,9 +532,23 @@
   // inquiry form
   const form=document.getElementById('inqForm'),topic=document.getElementById('f-topic');
   document.querySelectorAll('[data-topic]').forEach(a=>a.addEventListener('click',()=>{topic.value=a.dataset.topic}));
-  form.addEventListener('submit',e=>{e.preventDefault();
+  const subjects={waitlist:'New Sedai Aero Waitlist Signup',commercial:'New Sedai Aero Commercial Inquiry',specs:'New Sedai Aero Technical Specs Request',vertiport:'New Sedai Aero Vertiport Partnership Inquiry',cropduster:'New Sedai Aero CropDuster Quote Request'};
+  const sendBtn=form.querySelector('button[type=submit]'),sendLabel=sendBtn.innerHTML,err=document.getElementById('formErr');
+  form.addEventListener('submit',async e=>{e.preventDefault();
     if(!form.checkValidity()){form.reportValidity();return}
-    document.getElementById('formCard').classList.add('sent')});
+    err.hidden=true;sendBtn.disabled=true;sendBtn.textContent='Sending…';
+    const fd=new FormData(form);
+    fd.set('name',`${fd.get('first_name')} ${fd.get('last_name')}`.trim());
+    fd.set('interest',topic.options[topic.selectedIndex].text);
+    fd.set('form_type',fd.get('topic')==='waitlist'?'waitlist':'inquiry');
+    fd.set('subject',subjects[fd.get('topic')]||'New Sedai Aero Website Inquiry');
+    fd.set('from_name','Sedai Aero Website');
+    fd.set('access_key','312925eb-f5a6-44aa-ae3f-ae2159469ac8');
+    try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:fd,headers:{Accept:'application/json'}});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok&&j.success!==false){document.getElementById('formCard').classList.add('sent');form.reset()}else throw 0}
+    catch(_){err.hidden=false}
+    finally{sendBtn.disabled=false;sendBtn.innerHTML=sendLabel}});
 </script>
 </body>
 </html>
